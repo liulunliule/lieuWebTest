@@ -216,7 +216,7 @@ function SignUp() {
                                     id="gender-male"
                                     name="gender"
                                     checked={formData.gender === true}
-                                    onChange={() => setFormData(prev => ({...prev, gender: true}))}
+                                    onChange={() => setFormData(prev => ({ ...prev, gender: true }))}
                                 />
                                 <label htmlFor="gender-male">Nam</label>
                             </div>
@@ -226,7 +226,7 @@ function SignUp() {
                                     id="gender-female"
                                     name="gender"
                                     checked={formData.gender === false}
-                                    onChange={() => setFormData(prev => ({...prev, gender: false}))}
+                                    onChange={() => setFormData(prev => ({ ...prev, gender: false }))}
                                 />
                                 <label htmlFor="gender-female">Nữ</label>
                             </div>

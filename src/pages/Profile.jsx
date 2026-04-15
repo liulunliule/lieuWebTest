@@ -233,7 +233,7 @@ function Profile() {
                 ) : isChangingPassword ? (
                     <form onSubmit={handleChangePassword} className="password-form">
                         <h3>Thay Đổi Mật Khẩu</h3>
-                        
+
                         <div className="form-group">
                             <label htmlFor="oldPassword">Mật Khẩu Cũ:</label>
                             <div className="password-input-wrapper">
@@ -241,7 +241,7 @@ function Profile() {
                                     type={showOldPassword ? 'text' : 'password'}
                                     id="oldPassword"
                                     value={passwordData.oldPassword}
-                                    onChange={(e) => setPasswordData({...passwordData, oldPassword: e.target.value})}
+                                    onChange={(e) => setPasswordData({ ...passwordData, oldPassword: e.target.value })}
                                     placeholder="Nhập mật khẩu cũ"
                                 />
                                 <button
@@ -261,7 +261,7 @@ function Profile() {
                                     type={showNewPassword ? 'text' : 'password'}
                                     id="newPassword"
                                     value={passwordData.newPassword}
-                                    onChange={(e) => setPasswordData({...passwordData, newPassword: e.target.value})}
+                                    onChange={(e) => setPasswordData({ ...passwordData, newPassword: e.target.value })}
                                     placeholder="Nhập mật khẩu mới (tối thiểu 6 ký tự)"
                                 />
                                 <button
@@ -281,7 +281,7 @@ function Profile() {
                                     type={showConfirmPassword ? 'text' : 'password'}
                                     id="confirmPassword"
                                     value={passwordData.confirmPassword}
-                                    onChange={(e) => setPasswordData({...passwordData, confirmPassword: e.target.value})}
+                                    onChange={(e) => setPasswordData({ ...passwordData, confirmPassword: e.target.value })}
                                     placeholder="Nhập lại mật khẩu mới"
                                 />
                                 <button
@@ -347,7 +347,7 @@ function Profile() {
                                         id="gender-male"
                                         name="gender"
                                         checked={formData.gender === true}
-                                        onChange={() => setFormData(prev => ({...prev, gender: true}))}
+                                        onChange={() => setFormData(prev => ({ ...prev, gender: true }))}
                                     />
                                     <label htmlFor="gender-male">Nam</label>
                                 </div>
@@ -357,7 +357,7 @@ function Profile() {
                                         id="gender-female"
                                         name="gender"
                                         checked={formData.gender === false}
-                                        onChange={() => setFormData(prev => ({...prev, gender: false}))}
+                                        onChange={() => setFormData(prev => ({ ...prev, gender: false }))}
                                     />
                                     <label htmlFor="gender-female">Nữ</label>
                                 </div>
