@@ -60,7 +60,7 @@ function SignUp() {
 
         const { name, email, password, confirmPassword, gender, skills } = formData;
 
-        if (!name || !email || !password || !confirmPassword || gender === null || skills.length === 0) {
+        if (!name || !email || !password || !confirmPassword || gender === null) {
             setError('Vui lòng điền đầy đủ thông tin');
             toast.error('Vui lòng điền đầy đủ thông tin');
             setIsSubmitting(false);
@@ -105,7 +105,7 @@ function SignUp() {
                 email,
                 password,
                 gender,
-                skills,
+                skills: skills.length === 0 ? ['chưa thêm kỹ năng'] : skills,
                 createdAt: new Date().toLocaleDateString('vi-VN')
             };
 

@@ -67,6 +67,14 @@ function Profile() {
         });
     };
 
+    const handleNameBlur = () => {
+        if (!formData.name || formData.name.trim() === '') {
+            setError('Tên không được để trống');
+        } else {
+            setError('');
+        }
+    };
+
     const handleUpdate = async (e) => {
         e.preventDefault();
         setError('');
@@ -343,6 +351,7 @@ function Profile() {
                                 name="name"
                                 value={formData.name}
                                 onChange={handleInputChange}
+                                onBlur={handleNameBlur}
                             />
                         </div>
 
