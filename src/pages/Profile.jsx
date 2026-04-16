@@ -23,6 +23,9 @@ function Profile() {
     const [showOldPassword, setShowOldPassword] = useState(false);
     const [showNewPassword, setShowNewPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const [isChangingEmail, setIsChangingEmail] = useState(false);
+    const [emailPassword, setEmailPassword] = useState('');
+    const [showEmailPassword, setShowEmailPassword] = useState(false);
 
     useEffect(() => {
         const loadData = async () => {
@@ -69,12 +72,30 @@ function Profile() {
         setError('');
         setIsSubmitting(true);
 
-        if (!formData.name || formData.gender === null || formData.skills.length === 0) {
+        if (!formData.name || formData.gender === null) {
             const msg = 'Vui lòng điền đầy đủ thông tin';
             setError(msg);
             toast.error(msg);
             setIsSubmitting(false);
             return;
+        }
+
+        // Kiểm tra nếu email thay đổi thì phải xác nhận bằng mật khẩu
+        if (formData.email !== user.email) {
+            if (!emailPassword) {
+                const msg = 'Vui lòng nhập mật khẩu để xác nhận đổi email';
+                setError(msg);
+                toast.error(msg);
+                setIsSubmitting(false);
+                return;
+            }
+            if (emailPassword !== user.password) {
+                const msg = 'Mật khẩu không chính xác';
+                setError(msg);
+                toast.error(msg);
+                setIsSubmitting(false);
+                return;
+            }
         }
 
         try {
@@ -85,6 +106,8 @@ function Profile() {
             localStorage.setItem('currentUser', JSON.stringify(updatedUser));
             setUser(updatedUser);
             setIsEditing(false);
+            setEmailPassword('');
+            setShowEmailPassword(false);
             toast.success('Cập nhật thông tin thành công!');
         } catch (err) {
             const msg = 'Lỗi khi cập nhật: ' + (err.message || 'Vui lòng thử lại');
@@ -221,11 +244,6 @@ function Profile() {
                             <p>{getSkillsLabel(user.skills)}</p>
                         </div>
 
-                        <div className="profile-item">
-                            <label>Ngày Đăng Ký:</label>
-                            <p>{user.createdAt}</p>
-                        </div>
-
                         <button className="btn-change-password" onClick={() => setIsChangingPassword(true)}>
                             🔐 Thay Đổi Mật Khẩu
                         </button>
@@ -329,14 +347,43 @@ function Profile() {
                         </div>
 
                         <div className="form-group">
-                            <label htmlFor="email">Email (không thể thay đổi):</label>
+                            <label htmlFor="email">Email:</label>
                             <input
                                 type="email"
                                 id="email"
+                                name="email"
                                 value={formData.email}
-                                disabled
+                                onChange={handleInputChange}
+                                placeholder="Nhập email"
                             />
+                            {formData.email !== user.email && (
+                                <div style={{ marginTop: '8px', padding: '10px', backgroundColor: '#fff3cd', borderRadius: '4px', fontSize: '13px', color: '#856404' }}>
+                                    ⚠️ Để đổi email, bạn phải nhập mật khẩu hiện tại để xác nhận
+                                </div>
+                            )}
                         </div>
+
+                        {formData.email !== user.email && (
+                            <div className="form-group">
+                                <label htmlFor="emailPassword">Mật Khẩu Xác Nhận:</label>
+                                <div className="password-input-wrapper">
+                                    <input
+                                        type={showEmailPassword ? 'text' : 'password'}
+                                        id="emailPassword"
+                                        value={emailPassword}
+                                        onChange={(e) => setEmailPassword(e.target.value)}
+                                        placeholder="Nhập mật khẩu để xác nhận"
+                                    />
+                                    <button
+                                        type="button"
+                                        className="password-toggle"
+                                        onClick={() => setShowEmailPassword(!showEmailPassword)}
+                                    >
+                                        {showEmailPassword ? <FiEyeOff size={20} /> : <FiEye size={20} />}
+                                    </button>
+                                </div>
+                            </div>
+                        )}
 
                         <div className="form-group">
                             <label htmlFor="gender">Giới Tính:</label>
@@ -399,6 +446,8 @@ function Profile() {
                                 onClick={() => {
                                     setIsEditing(false);
                                     setFormData(user);
+                                    setEmailPassword('');
+                                    setShowEmailPassword(false);
                                     setError('');
                                 }}
                             >
