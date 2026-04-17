@@ -275,7 +275,7 @@ function Profile() {
                                     className="password-toggle"
                                     onClick={() => setShowOldPassword(!showOldPassword)}
                                 >
-                                    {showOldPassword ? <FiEyeOff size={20} /> : <FiEye size={20} />}
+                                    {showOldPassword ? <FiEye size={20} /> : <FiEyeOff size={20} />}
                                 </button>
                             </div>
                         </div>
@@ -295,7 +295,7 @@ function Profile() {
                                     className="password-toggle"
                                     onClick={() => setShowNewPassword(!showNewPassword)}
                                 >
-                                    {showNewPassword ? <FiEyeOff size={20} /> : <FiEye size={20} />}
+                                    {showNewPassword ? <FiEye size={20} /> : <FiEyeOff size={20} />}
                                 </button>
                             </div>
                         </div>
@@ -315,7 +315,7 @@ function Profile() {
                                     className="password-toggle"
                                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                                 >
-                                    {showConfirmPassword ? <FiEyeOff size={20} /> : <FiEye size={20} />}
+                                    {showConfirmPassword ? <FiEye size={20} /> : <FiEyeOff size={20} />}
                                 </button>
                             </div>
                         </div>
@@ -388,7 +388,7 @@ function Profile() {
                                         className="password-toggle"
                                         onClick={() => setShowEmailPassword(!showEmailPassword)}
                                     >
-                                        {showEmailPassword ? <FiEyeOff size={20} /> : <FiEye size={20} />}
+                                        {showEmailPassword ? <FiEye size={20} /> : <FiEyeOff size={20} />}
                                     </button>
                                 </div>
                             </div>
